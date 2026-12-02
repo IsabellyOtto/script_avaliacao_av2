@@ -25,7 +25,6 @@ CREATE TABLE cliente (
     CONSTRAINT uq_cliente_email UNIQUE (email),
     CONSTRAINT uq_cliente_cpf UNIQUE (cpf)
 );
-
 -- ==========================================
 -- 2. TABELA: categoria
 -- ==========================================
@@ -319,42 +318,23 @@ SELECT * FROM compra_produto;
 SELECT * FROM pagamento;
 
 
-
-CREATE TABLE cliente (
-    id_cliente SERIAL PRIMARY KEY,
-    nome VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    cpf VARCHAR(14) NOT NULL,
-    telefone VARCHAR(15),
-
-    CONSTRAINT uq_cliente_email UNIQUE (email),
-    CONSTRAINT uq_cliente_cpf UNIQUE (cpf)
-);
-
--- 1. CLIENTE
-INSERT INTO cliente (nome, email, cpf, telefone) VALUES
-('Ana Paula Souza', 'ana.souza@email.com', '111.222.333-01', '(41) 99111-1001'),
-('Beatriz Lima Ferreira', 'beatriz.lima@email.com', '333.444.555-03', '(11) 99333-3003'),
-('Carlos Eduardo Silva', 'carlos.silva@email.com', '222.333.444-02', '(41) 99222-2002'),
-('Daniel Oliveira Costa', 'daniel.costa@email.com', '444.555.666-04', '(21) 99444-4004'),
-('Elena Rocha Martins', 'elena.rocha@email.com', '555.666.777-05', '(31) 99555-5005'),
-('Felipe Santos Almeida', 'felipe.santos@email.com', '666.777.888-06', '(51) 99666-6006'),
-('Gabriela Mendes Pereira', 'gabriela.mendes@email.com', '777.888.999-07', '(48) 99777-7007'),
-('Hugo Alves Nogueira', 'hugo.alves@email.com', '888.999.000-08', '(71) 99888-8008'),
-('Isabela Ribeiro Gomes', 'isabela.ribeiro@email.com', '999.000.111-09', '(61) 99999-9009'),
-('João Pedro Castro', 'joao.castro@email.com', '000.111.222-10', '(81) 99000-0010'),
+    SELECT 
+    c.nome AS nome_cliente,
+    e.cidade AS cidade_endereco,
+    e.estado AS estado_endereco,
+    e.cep As cep_endereco
+FROM 
+   endereco e
+INNER JOIN 
+     cliente c
+ON  e.fk_cliente = c.id_cliente
+WHERE 
+   e.estado <> 'PR'
+ORDER BY 
+     e.estado ASC
+     LIMIT 5;
 
 
--- 4. ENDERECO
-INSERT INTO endereco (logradouro, numero, cidade, estado, cep, fk_cliente) VALUES
-('Avenida Afonso Pena', '950', 'Belo Horizonte', 'MG', '30130-001', 5),
-('Avenida Atlântica', '3100', 'Rio de Janeiro', 'RJ', '22070-001', 4),
-('Rua dos Andradas', '1420', 'Porto Alegre', 'RS', '90020-008', 6),
-('Avenida Beira Mar Norte', '2800', 'Florianópolis', 'SC', '88015-200', 7),
-('Avenida Paulista', '1578', 'São Paulo', 'SP', '01310-100', 3);
 
--- 1. Testar tabela cliente
-SELECT * FROM cliente;
 
--- 4. Testar tabela endereco
-SELECT * FROM endereco;
+
