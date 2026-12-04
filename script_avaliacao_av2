@@ -1,4 +1,4 @@
--- ==========================================
+==========================================
 -- 0. REMOÇÃO DE TABELAS EXISTENTES (CASO NECESSÁRIO)
 -- ==========================================
 DROP TABLE IF EXISTS pagamento CASCADE;
@@ -333,8 +333,4 @@ WHERE
 ORDER BY 
      e.estado ASC
      LIMIT 5;
-
-
-
-
 
