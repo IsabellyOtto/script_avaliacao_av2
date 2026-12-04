@@ -1,4 +1,4 @@
-==========================================
+-- ==========================================
 -- 0. REMOÇÃO DE TABELAS EXISTENTES (CASO NECESSÁRIO)
 -- ==========================================
 DROP TABLE IF EXISTS pagamento CASCADE;
@@ -334,3 +334,18 @@ ORDER BY
      e.estado ASC
      LIMIT 5;
 
+
+ SELECT
+   p.nome AS nome_produto,
+   cat.nome AS nome_categoria,
+   f.nome AS nome_fornecedor,
+   p.nota_avaliacao AS nota_avaliacao_produto
+FROM
+   produto p
+INNER JOIN
+   categoria cat
+ON p.fk_categoria = cat.id_categoria
+WHERE
+   p.nota_avaliacao >= 4.90
+ORDER BY
+   p.nota_avaliacao DESC;
